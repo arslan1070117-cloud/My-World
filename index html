@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: pink;
+  overflow: hidden;
+}
+
+/* ❤️ HEART BACKGROUND */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255, 80, 120, 0.7);
+  font-size: 18px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* PAGE SYSTEM */
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.active { display: flex; }
+
+/* CARD */
+.note {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 320px;
+  margin: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4d6d;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  background: red;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* GRID GAME */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.box {
+  background: #ffe5ec;
+  padding: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* 🎀 TYPING EFFECT */
+.typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #ff4d6d;
+  animation: typing 3s steps(25, end), blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ❤️ HEARTS -->
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="note">
+    <h1 class="typing">Hy Baby 🩷</h1>
+    <p>Today Is Your Special Day.Let Me Celebrate The Incredible Women You Are. This My Gift To You. A little Journey Through Out Our Moments</p>
+  </div>
+  <div class="btn" onclick="next()">Next</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="note">
+    <h1>Birthday Memories</h1>
+    <p>Thanks for being in my life ❤️</p>
+  </div>
+  <div class="btn" onclick="next()">Next</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="note">
+    <h1>My Love ❤️</h1>
+    <p>On Your Special Day I Want You To Know How Much You Mean To Me. You Are Most Beautiful Amazing And Wonderful Person. I Have Thank You For Beinging So Much Joy Laughter And Love Into My Life. Happy Birthday To The Women Who Make Every Moment Special. I Love You More Than The Word I Say.</p>
+  </div>
+  <div class="btn" onclick="next()">Next</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>Why You Are Special 💖</h1>
+
+  <div class="grid">
+    <div class="box" onclick="reveal(this,'🎂 You make every day feel like
+A celebration')">?</div>
+    <div class="box" onclick="reveal(this,😚 Your laugh is my favorite 
+Sound'')">?</div>
+    <div class="box" onclick="reveal(this,'🩷 The Way you love me unconditionally')">?</div>
+    <div class="box" onclick="reveal(this,'🫠 You Shine Better Than 
+Everyone')">?</div>
+    <div class="box" onclick="reveal(this,'🥰 You Are a Queen In Every Way')">?</div>
+    <div class="box" onclick="reveal(this,'🌹 Your Beauty Inside And Out')">?</div>
+  </div>
+
+  <div class="btn" onclick="next()">Next</div>
+</div>
+
+<!-- FINAL -->
+<div class="page">
+  <div class="note">
+    <h1>🎂 Happy Birthday Meri Jaan ♥️🎂</h1>
+    <p>Aaj ka din meri life ke sb se special dinon mein se ek hai, q k aaj Ap paida hui thi… woh insaan jo meri zindagi ko itna khoobsurat bana deta hai.
+Ap sirf meri partner nahi ho, Ap meri khushi ho, meri peace ho, or meri har dua ka sab se haseen jawab ho. Apki ek smile mera poora din bana deti hai, or Apki presence meri life ko complete karti hai.
+Main bas yeh chahta hoon ke Allah Apko hamesha khush rakhe, har gham se door rakhe, or Apki zindagi ko itni hi roshni se bhar de jitni Ap meri life mein laati ho ✨
+Thank you for being in my life, for loving me, or mujhe itna special feel karane ke liye. Main hamesha Apky saath hoon — har khushi, har mushkil mein🩷🌹</p>
+  </div>
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+
+/* PAGE CHANGE */
+function next() {
+  pages[current].classList.remove("active");
+  current++;
+  if(current < pages.length){
+    pages[current].classList.add("active");
+  }
+}
+
+/* BOX REVEAL */
+function reveal(el,text){
+  el.innerText = text;
+  el.style.background = "#ffccd5";
+}
+
+/* ❤️ HEARTS GENERATOR */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.querySelector(".hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
